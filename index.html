@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil Desa Okumel</title>
+
+    <link rel="icon" type="image/png" href="favicon.png" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <style>
+      /* Reset & Pengaturan Dasar */
+      :root {
+        --primary-color: #007bff;
+        --secondary-color: #0c3c6b;
+        --background-color: #f4f8fd;
+        --text-color: #333;
+        --light-text: #fff;
+        --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--background-color);
+        color: var(--text-color);
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 4rem 2rem;
+        overflow: hidden;
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 3rem;
+        color: var(--secondary-color);
+      }
+
+      h3.section-subtitle {
+        text-align: center;
+        font-size: 1.8rem;
+        color: var(--primary-color);
+        margin-top: 2rem;
+        margin-bottom: -0.5rem;
+        font-weight: 600;
+      }
+
+      hr {
+        border: 0;
+        height: 1px;
+        background-image: linear-gradient(
+          to right,
+          rgba(0, 0, 0, 0),
+          rgba(0, 0, 0, 0.2),
+          rgba(0, 0, 0, 0)
+        );
+        margin: 1rem 0;
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      /* Header & Navigasi */
+      header {
+        min-height: 100vh;
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("okumel.jpg") no-repeat center center/cover;
+        background-attachment: fixed;
+        color: var(--light-text);
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 1rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        transition: background-color 0.4s ease, padding 0.4s ease;
+      }
+
+      .navbar.scrolled {
+        background-color: var(--secondary-color);
+        padding: 0.8rem 5%;
+        box-shadow: var(--shadow);
+      }
+
+      .navbar-logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--light-text);
+        text-decoration: none;
+      }
+
+      .navbar-nav a {
+        color: var(--light-text);
+        text-decoration: none;
+        margin-left: 1.5rem;
+        font-size: 1rem;
+        font-weight: 400;
+        position: relative;
+        transition: color 0.3s;
+      }
+
+      .navbar-nav a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--primary-color);
+        transition: width 0.3s ease;
+      }
+
+      .navbar-nav a:hover {
+        color: var(--primary-color);
+      }
+
+      .navbar-nav a:hover::after {
+        width: 100%;
+      }
+
+      /* --- PERBAIKAN CSS UNTUK IKON MENU --- */
+      .navbar-nav a i {
+        margin-right: 1rem; /* Jarak antara ikon dan teks */
+        min-width: 20px; /* Agar semua teks lurus sejajar */
+        text-align: center;
+      }
+      /* -------------------------------------- */
+
+      .hero {
+        max-width: 800px;
+        padding: 1rem;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin-top: 1rem;
+        font-weight: 300;
+      }
+
+      .hamburger {
+        display: none;
+        cursor: pointer;
+      }
+
+      .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        -webkit-transition: all 0.3s ease-in-out;
+        transition: all 0.3s ease-in-out;
+        background-color: white;
+      }
+
+      /* Tentang */
+      #tentang .tentang-img {
+        flex: 1;
+      }
+      #tentang .tentang-img img {
+        width: 100%;
+        height: auto; /* PERBAIKAN: Menjaga aspek rasio */
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+      }
+      #tentang .tentang-content {
+        flex: 1.2;
+      }
+      #tentang .tentang-content h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: var(--primary-color);
+      }
+      #tentang .tentang-content p {
+        line-height: 1.7;
+        margin-bottom: 1rem;
+      }
+
+      .aparat-foto {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 1.5rem;
+        border: 4px solid var(--primary-color);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .aparat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .aparat-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .aparat-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 123, 255, 0.2);
+      }
+
+      .aparat-card h4 {
+        color: var(--secondary-color);
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .aparat-card .jabatan {
+        color: var(--primary-color);
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+      }
+
+      .aparat-card .info {
+        color: #666;
+        font-size: 0.9rem;
+      }
+
+      .card-container {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background: linear-gradient(145deg, #ffffff, #f0f4f8);
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        text-align: center;
+        flex-basis: 300px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: visible;
+        transform-style: preserve-3d;
+      }
+
+      .card:hover {
+        box-shadow: 0 15px 35px rgba(0, 123, 255, 0.3),
+          0 5px 15px rgba(0, 123, 255, 0.2);
+        background: linear-gradient(145deg, #ffffff, #e3f2fd);
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 15px;
+        padding: 2px;
+        background: linear-gradient(45deg, #007bff, #4dabf7, #74c0fc, #007bff);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .card:hover::before {
+        opacity: 1;
+        animation: borderRotate 3s linear infinite;
+      }
+
+      @keyframes borderRotate {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .card-clicked {
+        animation: cardPulse 0.6s ease;
+      }
+      @keyframes cardPulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        50% {
+          transform: scale(1.1);
+          box-shadow: 0 20px 40px rgba(0, 123, 255, 0.5),
+            0 0 30px rgba(0, 123, 255, 0.3);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+      }
+      .card-touched {
+        animation: cardTouch 0.6s ease;
+      }
+      @keyframes cardTouch {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(0.95);
+          box-shadow: 0 10px 30px rgba(0, 123, 255, 0.4);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .particle {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        pointer-events: none;
+        animation: particleFloat 0.8s ease-out forwards;
+        z-index: 100;
+      }
+      @keyframes particleFloat {
+        0% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(var(--tx), var(--ty)) scale(0);
+          opacity: 0;
+        }
+      }
+
+      .card-gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+        padding: 0.5rem;
+      }
+      .card-photo {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+      }
+      .card-photo:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        z-index: 10;
+      }
+      .card-gallery .card-photo:first-child {
+        grid-column: 1 / -1;
+        height: 180px;
+      }
+      .card:hover .card-photo {
+        filter: brightness(1.1);
+      }
+      .card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--secondary-color);
+        transition: all 0.3s ease;
+      }
+      .card:hover h3 {
+        color: var(--primary-color);
+        text-shadow: 0 2px 10px rgba(0, 123, 255, 0.2);
+      }
+      .card p {
+        transition: all 0.3s ease;
+      }
+      .card:hover p {
+        color: var(--text-color);
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+      .gallery-item {
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease-out;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.1);
+      }
+
+      #kontak .map-container {
+        flex: 1.5;
+        min-width: 300px;
+      }
+      #kontak .map-container iframe {
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        width: 100%;
+      }
+      #kontak .kontak-info {
+        flex: 1;
+      }
+      #kontak .kontak-info h3 {
+        font-size: 1.8rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+      #kontak .kontak-info p {
+        line-height: 1.8;
+        margin-bottom: 0.8rem;
+      }
+
+      footer {
+        background-color: var(--secondary-color);
+        color: var(--light-text);
+        text-align: center;
+        padding: 1.5rem;
+      }
+
+      /* --- PENYESUAIAN MENU MOBILE (MEDIA QUERIES) --- */
+      @media (max-width: 768px) {
+        h2 {
+          font-size: 2rem;
+        }
+        h3.section-subtitle {
+          font-size: 1.5rem;
+        }
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+        .row {
+          flex-direction: column;
+        }
+        .hamburger {
+          display: block;
+        }
+
+        .hamburger.active .bar:nth-child(2) {
+          opacity: 0;
+        }
+        .hamburger.active .bar:nth-child(1) {
+          transform: translateY(8px) rotate(45deg);
+        }
+        .hamburger.active .bar:nth-child(3) {
+          transform: translateY(-8px) rotate(-45deg);
+        }
+
+        .navbar-nav {
+          position: fixed;
+          right: -100%;
+          top: 0;
+          width: 70%;
+          height: 100vh;
+          background-color: var(--secondary-color);
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start; /* Diratakan ke kiri */
+          justify-content: flex-start; /* Dimulai dari atas */
+          gap: 0.5rem; /* Jarak antar item diperkecil */
+          transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1); /* Transisi lebih halus */
+          padding-top: 6rem; /* Jarak dari atas */
+          padding-left: 2rem; /* Jarak dari kiri */
+        }
+
+        .navbar-nav.active {
+          right: 0;
+        }
+
+        .navbar-nav a {
+          display: flex; /* Menggunakan flexbox untuk ikon dan teks */
+          align-items: center; /* Menyejajarkan ikon dan teks */
+          margin: 0;
+          padding: 1rem;
+          font-size: 1.1rem;
+          width: 100%;
+          text-align: left;
+          border-radius: 8px;
+          transition: background-color 0.3s, transform 0.3s;
+          /* --- Pengaturan awal untuk animasi --- */
+          opacity: 0;
+          transform: translateX(50px);
+        }
+
+        /* --- CSS UNTUK EFEK ANIMASI MENU MUNCUL SATU PER SATU --- */
+        .navbar-nav.active a {
+          animation: navLinkFade 0.5s ease forwards;
+        }
+
+        .navbar-nav.active a:nth-child(1) {
+          animation-delay: 0.2s;
+        }
+        .navbar-nav.active a:nth-child(2) {
+          animation-delay: 0.3s;
+        }
+        .navbar-nav.active a:nth-child(3) {
+          animation-delay: 0.4s;
+        }
+        .navbar-nav.active a:nth-child(4) {
+          animation-delay: 0.5s;
+        }
+        .navbar-nav.active a:nth-child(5) {
+          animation-delay: 0.6s;
+        }
+        .navbar-nav.active a:nth-child(6) {
+          animation-delay: 0.7s;
+        }
+
+        @keyframes navLinkFade {
+          from {
+            opacity: 0;
+            transform: translateX(50px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+        /* -------------------------------------------------------------------- */
+
+        .navbar-nav a:hover {
+          background-color: var(--primary-color);
+          transform: translateX(-5px); /* Efek geser saat disentuh */
+        }
+
+        .navbar-nav a::after {
+          display: none;
+        }
+
+        .card:hover {
+          transform: translateY(-5px);
+        }
+        .card-gallery {
+          grid-template-columns: 1fr;
+          gap: 0.8rem;
+        }
+        .card-photo {
+          height: 150px;
+        }
+        .card-gallery .card-photo:first-child {
+          grid-column: 1;
+          height: 200px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="beranda">
+      <nav class="navbar">
+        <a href="#beranda" class="navbar-logo">DESA OKUMEL</a>
+        <div class="navbar-nav">
+          <a href="#beranda"><i class="fas fa-home"></i>Beranda</a>
+          <a href="#tentang"><i class="fas fa-info-circle"></i>Tentang</a>
+          <a href="#potensi"><i class="fas fa-leaf"></i>Potensi</a>
+          <a href="#galeri"><i class="fas fa-images"></i>Galeri</a>
+          <a href="#kontak"><i class="fas fa-envelope"></i>Kontak</a>
+          <a href="#tim-dan-aparat"
+            ><i class="fas fa-users"></i>Aparat & Mahasiswa</a
+          >
+        </div>
+        <div class="hamburger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </nav>
+
+      <div class="hero">
+        <h1>
+          <span data-aos="fade-right" data-aos-delay="0">SELAMAT DATANG DI</span
+          ><br />
+          <span data-aos="fade-right" data-aos-delay="200"
+            >WEBSITE PROFIL DESA</span
+          ><br />
+          <span data-aos="fade-left" data-aos-delay="400">OKUMEL</span>
+        </h1>
+        <p data-aos="fade-up" data-aos-delay="600">
+          Menjelajahi Keindahan dan Potensi Desa Kami yang Luar Biasa.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section id="tentang" class="container">
+        <h2 data-aos="fade-up">Tentang Desa Kami</h2>
+        <div class="row">
+          <div class="tentang-img" data-aos="fade-right" data-aos-delay="200">
+            <img src="desa.jpg" alt="Foto Desa" width="800" height="600" />
+          </div>
+          <div
+            class="tentang-content"
+            data-aos="fade-left"
+            data-aos-delay="400"
+          >
+            <h3>Sejarah Singkat & Visi Misi</h3>
+            <p>
+              Desa Okumel bermula sekitar tahun 1819, diawali oleh masyarakat
+              yang hidup terpencar di hutan dan dipersatukan oleh seorang
+              pemimpin bernama Tomundo Kadupang.
+              <br />
+              Nama "Okumel" sendiri lahir secara unik pada masa penjajahan
+              Belanda. Kisah bermula saat seorang serdadu bertanya kepada
+              seorang nenek tentang nama "tali kumel". Karena takut, sang nenek
+              menjawab "O,o.o, Kumel." Gabungan ucapan inilah yang kemudian
+              diabadikan menjadi nama desa.
+              <br />
+              Desa Okumel secara resmi terbentuk melalui musyawarah yang
+              menyatukan lima perkampungan kecil menjadi satu kesatuan wilayah
+              yang kokoh hingga saat ini.
+            </p>
+            <p>
+              <strong>Visi:</strong> Terciptanya Desa Okumel Yang Makmur,Cerdas
+              dan Sejahtera. <br /><strong>Misi:</strong> Mewujudkan
+              pemerintahan yang tertib dan Bermatabat,Mewujudkan Sarana dan
+              Prasarana Desa yang memadai, Mewujudkan Ekonomi dan Kesejahteraan
+              Masyarakat Desa, Mewujudkan Pendidikan yang Unggul bagi Masyarakat
+              Desa.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <section id="potensi" class="container">
+        <h2 data-aos="fade-up">Potensi Unggulan Desa</h2>
+        <div class="card-container">
+          <div class="card" data-aos="zoom-in" data-aos-delay="200">
+            <h3>Perikanan</h3>
+            <div class="card-gallery">
+              <img
+                src="perikanan.jpg"
+                alt="Perikanan 1"
+                class="card-photo"
+                width="400"
+                height="300"
+              />
+              <img
+                src="ikan 1.jpg"
+                alt="Perikanan 2"
+                class="card-photo"
+                width="400"
+                height="300"
+              />
+              <img
+                src="bubu.jpeg"
+                alt="Perikanan 3"
+                class="card-photo"
+                width="400"
+                height="300"
+              />
+            </div>
+            <p>
+              pembuatan ikan garam, pembuatan bubu yang bahannya terdiri dari
+              bambu yang bisa jadi alat penangkapan ikan.
+            </p>
+          </div>
+
+          <div class="card" data-aos="zoom-in" data-aos-delay="400">
+            <h3>Pertanian</h3>
+            <div class="card-gallery">
+              <img
+                src="ubi talas.jpeg"
+                alt="Pertanian 1"
+                class="card-photo"
+                width="400"
+                height="300"
+              />
+              <img
+                src="kacang-tanah.jpg"
+                alt="Pertanian 2"
+                class="card-photo"
+                width="400"
+                height="300"
+              />
+              <img
+                src="talas.jpeg"
+                alt="Pertanian 3"
+                class="card-photo"
+                width="400"
+                height="300"
+              />
+            </div>
+            <p>penanaman kacang tanah, ubi banggai.</p>
+          </div>
+
+          <div class="card" data-aos="zoom-in" data-aos-delay="600">
+            <h3>Kerajinan Lokal</h3>
+            <div class="card-gallery">
+              <img
+                src="tas plastik.jpg"
+                alt="Kerajinan 1"
+                class="card-photo"
+                width="400"
+                height="300"
+              />
+              <img
+                src="kain.jpeg"
+                alt="Kerajinan 2"
+                class="card-photo"
+                width="400"
+                height="300"
+              />
+              <img
+                src="pisau.jpeg"
+                alt="Kerajinan 3"
+                class="card-photo"
+                width="400"
+                height="300"
+              />
+            </div>
+            <p>
+              pembuatan tas dari bekas sampah plastik yang sudah di daur ulang,
+              dan pembuat alas kaki dari kain bekas, pembuatan pandai besi
+              terubuat besi sehingga menjadi parang ataupun pisau.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <section id="galeri" class="container">
+        <h2 data-aos="fade-up">Galeri Desa</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+            <img src="mbkm.jpg" alt="Galeri 1" width="800" height="600" />
+          </div>
+          <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+            <img
+              src="balai desa okumel.jpg"
+              alt="Galeri 2"
+              width="800"
+              height="600"
+            />
+          </div>
+          <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+            <img src="ikan 1.jpg" alt="Galeri 3" width="800" height="600" />
+          </div>
+          <div class="gallery-item" data-aos="fade-up" data-aos-delay="400">
+            <img src="foto.jpg" alt="Galeri 4" width="800" height="600" />
+          </div>
+          <div class="gallery-item" data-aos="fade-up" data-aos-delay="500">
+            <img src="pasar.jpg" alt="Galeri 5" width="800" height="600" />
+          </div>
+          <div class="gallery-item" data-aos="fade-up" data-aos-delay="600">
+            <img src="bajo.jpg" alt="Galeri 6" width="800" height="600" />
+          </div>
+          <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+            <img src="aparat.jpg" alt="Galeri 2" width="800" height="600" />
+          </div>
+          <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+            <img src="perikanan.jpg" alt="Galeri 2" width="800" height="600" />
+          </div>
+          <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+            <img src="pasar1.jpg" alt="Galeri 2" width="800" height="600" />
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <section id="kontak" class="container">
+        <h2 data-aos="fade-up">Lokasi & Kontak</h2>
+        <div class="row">
+          <div class="map-container" data-aos="fade-right" data-aos-delay="200">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31906.08787388342!2d123.17439929071718!3d-1.6009079972725775!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d837bdee565edc1%3A0x8c005aef91375e9a!2sOkumel%2C%20Liang%2C%20Banggai%20Islands%20Regency%2C%20Central%20Sulawesi%2C%20Indonesia!5e0!3m2!1sen!2sus!4v1760360041339!5m2!1sen!2sus"
+              width="600"
+              height="450"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+          <div class="kontak-info" data-aos="fade-left" data-aos-delay="400">
+            <h3>Hubungi Kami</h3>
+            <p>
+              <strong>Alamat:</strong> Desa Okumel, Kecamatan Liang, Kabupaten
+              Banggai Kepulauan, Kode Pos 94883.
+            </p>
+            <p><strong>Email:</strong> pemdesokumel@gmail.com</p>
+            <p><strong>Telepon:</strong> 081354545825</p>
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <section id="tim-dan-aparat" class="container">
+        <h2 data-aos="fade-up">Aparat Desa & Mahasiswa MBKM (2025)</h2>
+
+        <h3 class="section-subtitle" data-aos="fade-up">Aparat Desa</h3>
+        <div class="aparat-grid">
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="100">
+            <img
+              src="kades.jpg"
+              alt="Foto Kepala Desa"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Surianto U.Abbas</h4>
+            <p class="jabatan">Kepala Desa</p>
+            <p class="info">-</p>
+          </div>
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="200">
+            <img
+              src="sekdes.jpg"
+              alt="Foto Sekretaris Desa"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Asdin B.Mbiladak</h4>
+            <p class="jabatan">Sekretaris Desa</p>
+            <p class="info">-</p>
+          </div>
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="300">
+            <img
+              src="bendahara.jpg"
+              alt="Foto Kaur Keuangan"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Rudin Awat</h4>
+            <p class="jabatan">Kaur Keuangan</p>
+            <p class="info">-</p>
+          </div>
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="400">
+            <img
+              src="perencanaan.jpg"
+              alt="Foto Kaur Umum"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Suparjan N Siahaya</h4>
+            <p class="jabatan">Kaur Perencanaan</p>
+            <p class="info">-</p>
+          </div>
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="500">
+            <img
+              src="pemerintahan.jpg"
+              alt="Foto Kasi Pemerintahan"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Efendi R. Honi</h4>
+            <p class="jabatan">Kasi Pemerintahan</p>
+            <p class="info">-</p>
+          </div>
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="600">
+            <img
+              src="kesejahteraan.jpg"
+              alt="Foto Kasi Kesejahteraan"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Lukman Pilanto</h4>
+            <p class="jabatan">Kasi Kesejahteraan</p>
+            <p class="info">-</p>
+          </div>
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="600">
+            <img
+              src="pelayanan.jpg"
+              alt="Foto Kasi Pelayanan"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Umrik Rudolof</h4>
+            <p class="jabatan">Kasi Pelayanan</p>
+            <p class="info">-</p>
+          </div>
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="600">
+            <img
+              src="kadus1.jpg"
+              alt="Foto Kepala Dusun 1"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Marthen Wullur</h4>
+            <p class="jabatan">Kepala Dusun 1</p>
+            <p class="info">-</p>
+          </div>
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="600">
+            <img
+              src="kadus2.jpg"
+              alt="Foto Kepala Dusun 2"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Yulius B.Lasodeng</h4>
+            <p class="jabatan">Kepala Dusun 2</p>
+            <p class="info">-</p>
+          </div>
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="600">
+            <img
+              src="kadus3.jpg"
+              alt="Foto Kepala Dusun 3"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Irpan Dosang</h4>
+            <p class="jabatan">Kepala Dusun 3</p>
+            <p class="info">-</p>
+          </div>
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="600">
+            <img
+              src="kadus4.jpg"
+              alt="Foto Kepala Dusun 4"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Asrun Radnun</h4>
+            <p class="jabatan">Kepala Dusun 4</p>
+            <p class="info">-</p>
+          </div>
+        </div>
+
+        <h3 class="section-subtitle" data-aos="fade-up">Mahasiswa (MBKM)</h3>
+        <div class="aparat-grid">
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="100">
+            <img
+              src="irsat.jpg"
+              alt="Foto Mahasiswa KKN 1"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Irsat R. Tetende</h4>
+            <p class="jabatan">Kordes</p>
+            <p class="info">Amik Nurmal Luwuk Banggai, 2025.</p>
+          </div>
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="200">
+            <img
+              src="aksan.jpg"
+              alt="Foto Mahasiswa KKN 2"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Abdul Khair Santoso</h4>
+            <p class="jabatan">Sekretaris</p>
+            <p class="info">Amik Nurmal Luwuk Banggai, 2025.</p>
+          </div>
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="300">
+            <img
+              src="irpan.jpg"
+              alt="Foto Mahasiswa KKN 3"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Irpan</h4>
+            <p class="jabatan">Dokumentasi</p>
+            <p class="info">Amik Nurmal Luwuk Banggai, 2025.</p>
+          </div>
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="400">
+            <img
+              src="fajar.jpg"
+              alt="Foto Mahasiswa KKN 4"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Fajar Ku'e</h4>
+            <p class="jabatan">Bendahara</p>
+            <p class="info">Amik Nurmal Luwuk Banggai, 2025.</p>
+          </div>
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="500">
+            <img
+              src="gilang.jpg"
+              alt="Foto Mahasiswa KKN 5"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Muh. Gilang Ramadhan</h4>
+            <p class="jabatan">Perlengkapan</p>
+            <p class="info">Amik Nurmal Luwuk Banggai, 2025.</p>
+          </div>
+          <div class="aparat-card" data-aos="fade-up" data-aos-delay="600">
+            <img
+              src="ikram.jpg"
+              alt="Foto Mahasiswa KKN 6"
+              class="aparat-foto"
+              width="120"
+              height="120"
+            />
+            <h4>Muh Ikram J</h4>
+            <p class="jabatan">Konsumsi</p>
+            <p class="info">Amik Nurmal Luwuk Banggai, 2025.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        © <span id="copyright-year"></span> Desa Okumel,Kec. Liang,Kab.Banggai
+        Kepulauan, Sulawesi Tengah.
+      </p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".navbar-nav");
+        const navLinks = document.querySelectorAll(".navbar-nav a");
+
+        hamburger.addEventListener("click", () => {
+          hamburger.classList.toggle("active");
+          navMenu.classList.toggle("active");
+        });
+
+        navLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navMenu.classList.remove("active");
+          });
+        });
+
+        const navbar = document.querySelector(".navbar");
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+          } else {
+            navbar.classList.remove("scrolled");
+          }
+        });
+
+        AOS.init({ duration: 1000, once: false, offset: 100, mirror: true });
+
+        document.getElementById("copyright-year").textContent =
+          new Date().getFullYear();
+
+        const cards = document.querySelectorAll(".card");
+        cards.forEach((card) => {
+          card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = (y - centerY) / 10;
+            const rotateY = (centerX - x) / 10;
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+          });
+          card.addEventListener("mouseleave", () => {
+            card.style.transform =
+              "perspective(1000px) rotateX(0) rotateY(0) scale(1)";
+          });
+          card.addEventListener("click", function () {
+            this.classList.add("card-clicked");
+            createParticles(this);
+            setTimeout(() => {
+              this.classList.remove("card-clicked");
+            }, 600);
+          });
+          card.addEventListener("touchstart", function (e) {
+            e.preventDefault();
+            this.classList.add("card-touched");
+            createParticles(this);
+            setTimeout(() => {
+              this.classList.remove("card-touched");
+            }, 600);
+          });
+        });
+
+        function createParticles(card) {
+          const colors = ["#007bff", "#0c3c6b", "#4dabf7", "#74c0fc"];
+          for (let i = 0; i < 15; i++) {
+            const particle = document.createElement("div");
+            particle.className = "particle";
+            const angle = (Math.PI * 2 * i) / 15;
+            const velocity = 100 + Math.random() * 50;
+            particle.style.left = "50%";
+            particle.style.top = "50%";
+            particle.style.backgroundColor =
+              colors[Math.floor(Math.random() * colors.length)];
+            particle.style.setProperty(
+              "--tx",
+              Math.cos(angle) * velocity + "px"
+            );
+            particle.style.setProperty(
+              "--ty",
+              Math.sin(angle) * velocity + "px"
+            );
+            card.appendChild(particle);
+            setTimeout(() => {
+              particle.remove();
+            }, 800);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
